@@ -1053,12 +1053,69 @@
       fr: ["Deux chatons", "Un chaton curieux et son compagnon violet."],
       en: ["Two kittens", "A curious kitten and its violet companion."],
       es: ["Dos gatitos", "Un gatito curioso y su compañero violeta."] },
+    { img: "assets/oeuvres/manchots.jpg", id: "manchots",
+      fr: ["Deux manchots", "Un duo tendre, entre turquoise et corail."],
+      en: ["Two penguins", "A tender pair, in turquoise and coral."],
+      es: ["Dos pingüinos", "Una pareja tierna, entre turquesa y coral."] },
+    { img: "assets/oeuvres/aurore.jpg", id: "aurore",
+      fr: ["Aurore boréale", "Un ciel qui danse au-dessus de la neige."],
+      en: ["Northern lights", "A dancing sky above the snow."],
+      es: ["Aurora boreal", "Un cielo que baila sobre la nieve."] },
+    { img: "assets/oeuvres/corgi.jpg", id: "corgi",
+      fr: ["Corgi", "Un portrait tout en couleurs qui coulent."],
+      en: ["Corgi", "A portrait in flowing colours."],
+      es: ["Corgi", "Un retrato en colores que fluyen."] },
+    { img: "assets/oeuvres/oiseau-couleurs.jpg", id: "oiseau_couleurs",
+      fr: ["Oiseau aux mille couleurs", "Plumes turquoise et rouges qui ruissellent."],
+      en: ["Bird of many colours", "Turquoise and red feathers that drip."],
+      es: ["Pájaro de mil colores", "Plumas turquesa y rojas que se derraman."] },
+    { img: "assets/oeuvres/lac-violet.jpg", id: "lac_violet",
+      fr: ["Le lac violet", "Une barque glisse dans la brume du matin."],
+      en: ["The violet lake", "A rowboat glides through the morning mist."],
+      es: ["El lago violeta", "Una barca se desliza en la bruma de la mañana."] },
+    { img: "assets/oeuvres/mesange.jpg", id: "mesange",
+      fr: ["Mésange d'automne", "Posée sur une branche, dans l'or des feuilles."],
+      en: ["Autumn chickadee", "Perched on a branch among golden leaves."],
+      es: ["Carbonero de otoño", "Posado en una rama, entre hojas doradas."] },
+    { img: "assets/oeuvres/rue-paris.jpg", id: "rue_paris",
+      fr: ["Rue parisienne", "Passants, stores jaunes et reflets sur le pavé."],
+      en: ["Parisian street", "Passers-by, yellow awnings and wet reflections."],
+      es: ["Calle parisina", "Transeúntes, toldos amarillos y reflejos en el suelo."] },
+    { img: "assets/oeuvres/meduse.jpg", id: "meduse",
+      fr: ["Méduse", "Orange vif sur un semis de gouttes."],
+      en: ["Jellyfish", "Bright orange among scattered drops."],
+      es: ["Medusa", "Naranja vivo entre gotas salpicadas."] },
+    { img: "assets/oeuvres/mer-rose.jpg", id: "mer_rose",
+      fr: ["Mer rose", "Quelques oiseaux au-dessus d'une mer pastel."],
+      en: ["Pink sea", "A few birds above a pastel sea."],
+      es: ["Mar rosa", "Unos pájaros sobre un mar pastel."] },
+    { img: "assets/oeuvres/voilier-montagnes.jpg", id: "voilier_montagnes",
+      fr: ["Voilier au couchant", "Les collines et le mât se reflètent dans l'eau."],
+      en: ["Sailboat at sunset", "Hills and mast mirrored in the water."],
+      es: ["Velero al atardecer", "Las colinas y el mástil reflejados en el agua."] },
+    { img: "assets/oeuvres/fenetre-fleurie.jpg", id: "fenetre_fleurie",
+      fr: ["Fenêtre fleurie", "Volet turquoise et fleurs qui débordent."],
+      en: ["Window in bloom", "A turquoise shutter and overflowing flowers."],
+      es: ["Ventana florida", "Contraventana turquesa y flores que desbordan."] },
+    { img: "assets/oeuvres/citrouille-sorciere.jpg", id: "citrouille_sorciere",
+      fr: ["Citrouille ensorcelée", "Un chapeau de sorcière pour Halloween."],
+      en: ["Bewitched pumpkin", "A witch's hat for Halloween."],
+      es: ["Calabaza embrujada", "Un sombrero de bruja para Halloween."] },
+    { img: "assets/oeuvres/mer-brume.jpg", id: "mer_brume",
+      fr: ["Mer de brume", "Un bateau seul sous un ciel mauve."],
+      en: ["Misty sea", "A lone boat under a mauve sky."],
+      es: ["Mar de bruma", "Un barco solitario bajo un cielo malva."] },
+    { img: "assets/oeuvres/eglise-pont.jpg", id: "eglise_pont",
+      fr: ["L'église au pont", "Couleurs d'automne et reflets sur la rivière."],
+      en: ["The church by the bridge", "Autumn colours and reflections on the river."],
+      es: ["La iglesia del puente", "Colores de otoño y reflejos en el río."] },
     { img: "assets/carte-bonhomme-de-neige.jpg", id: "bonhommes", cles: ["cap_bonhommes", "desc_bonhommes", "alt_bonhommes"] },
     { img: "assets/carte-rouge-gorge.jpg", id: "rouge", cles: ["cap_rouge", "desc_rouge", "alt_rouge"] },
     { img: "assets/carte-faon.jpg", id: "faon", cles: ["cap_faon", "desc_faon", "alt_faon"] }
   ];
 
-  const ROMAINS = ["I","II","III","IV","V","VI","VII","VIII","IX","X","XI","XII","XIII","XIV","XV","XVI","XVII","XVIII","XIX","XX","XXI","XXII","XXIII","XXIV","XXV"];
+  const romain = n => [[1000,"M"],[900,"CM"],[500,"D"],[400,"CD"],[100,"C"],[90,"XC"],[50,"L"],[40,"XL"],[10,"X"],[9,"IX"],[5,"V"],[4,"IV"],[1,"I"]]
+    .reduce((r, [v, l]) => { while (n >= v) { r += l; n -= v; } return r; }, "");
 
   // Textes des œuvres ajoutés aux traductions, puis pages du carnet et vignettes de la grille
   (function construireOeuvres() {
@@ -1070,7 +1127,7 @@
         cT = `o_${o.id}_t`; cD = `o_${o.id}_d`; cA = cT;
         ["fr", "en", "es"].forEach(l => { T[l][cT] = o[l][0]; T[l][cD] = o[l][1]; });
       }
-      const num = ROMAINS[k] || String(k + 1);
+      const num = romain(k + 1);
       livreEl.insertAdjacentHTML("beforeend", `
         <div class="double" hidden>
           <div class="page gauche">
