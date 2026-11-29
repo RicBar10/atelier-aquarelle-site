@@ -373,6 +373,16 @@
   }
   .merci[hidden] { display: none; }
 
+  /* ---------- Kit aquarelle ---------- */
+  .kit { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2rem, 5vw, 4.5rem); align-items: center; }
+  @media (max-width: 800px) { .kit { grid-template-columns: 1fr; } }
+  .kit .photo { background: #fff; padding: 12px; border: 1px solid var(--ligne); box-shadow: 0 30px 60px -38px rgba(31, 27, 23, .5); }
+  .kit .photo img { width: 100%; height: auto; }
+  .kit .prix-cle { margin: .6rem 0 1.4rem; }
+  .kit ul { list-style: none; border-top: 1px solid var(--ligne); margin-bottom: 2rem; }
+  .kit li { padding: .7rem 0; border-bottom: 1px solid var(--ligne); font-size: 1.1rem; display: flex; gap: .9rem; }
+  .kit li::before { content: "·"; color: var(--or); font-weight: 500; }
+
   .contact { text-align: center; }
   .contact .lead { margin: 1.2rem auto 0; }
   .portrait {
@@ -412,6 +422,7 @@
         <li><a href="#galerie" data-i18n="nav_oeuvres">Œuvres</a></li>
         <li><a href="#cartes" data-i18n="nav_cartes">Cartes de Noël</a></li>
         <li><a href="#bons" data-i18n="nav_bons">Bons cadeaux</a></li>
+        <li><a href="#kit" data-i18n="nav_kit">Kit</a></li>
         <li><a href="#reservation" data-i18n="nav_reservation">Réserver</a></li>
         <li><a href="#contact" data-i18n="nav_contact">Contact</a></li>
       </ul>
@@ -593,6 +604,35 @@
 </section>
 
 <!-- ============ CONTACT ============ -->
+<!-- ============ KIT AQUARELLE ============ -->
+<section id="kit" style="background: var(--papier);">
+  <div class="wrap">
+    <div class="entete reveal">
+      <p class="label" data-i18n="kit_label"></p>
+      <h2 data-i18n="kit_titre"></h2>
+      <p class="lead" data-i18n="kit_lead"></p>
+    </div>
+    <div class="kit reveal">
+      <div class="photo">
+        <a class="zoom" href="assets/kit-aquarelle.jpg"><img src="assets/kit-aquarelle.jpg" data-i18n-alt="kit_alt" alt="" loading="lazy"></a>
+      </div>
+      <div>
+        <p class="label" data-i18n="kit_contenu"></p>
+        <p class="prix-cle">45 €</p>
+        <ul>
+          <li data-i18n="kit_i1"></li>
+          <li data-i18n="kit_i2"></li>
+          <li data-i18n="kit_i3"></li>
+          <li data-i18n="kit_i4"></li>
+          <li data-i18n="kit_i5"></li>
+          <li data-i18n="kit_i6"></li>
+        </ul>
+        <a class="btn plein" href="#" data-lien="kit" data-i18n="acheter"></a>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- ============ RÉSERVATION ============ -->
 <section id="reservation">
   <div class="wrap">
@@ -692,7 +732,8 @@
     carteFaon:          "REMPLACER-lien-carte-faon",
     bon15:              "REMPLACER-lien-bon-15",
     bon30:              "REMPLACER-lien-bon-30",
-    bon48:              "REMPLACER-lien-bon-48"
+    bon48:              "REMPLACER-lien-bon-48",
+    kit:                "REMPLACER-lien-kit-45"
   };
 
   /* ----------------------------------------------------------------
@@ -730,6 +771,7 @@
       fourmi_i1: "Création d'une carte de Noël", fourmi_i2: "Planche à partager et boisson", fourmi_i2b: "incluses",
       fourmi_note: "Places limitées, réservation conseillée.",
       nav_reservation: "Réserver",
+      nav_kit: "Kit", kit_label: "Kit aquarelle", kit_titre: "Tout pour commencer à peindre", kit_lead: "Le matériel que j'utilise en atelier, réuni dans un kit prêt à offrir ou à s'offrir.", kit_contenu: "Contenu du kit", kit_alt: "Kit aquarelle : pinceaux, boîte Winsor & Newton Cotman, cahier, ruban, chevalet, crayon et gomme", kit_i1: "Un set de pinceaux", kit_i2: "Une boîte d'aquarelle Winsor & Newton Cotman", kit_i3: "Un cahier 100 % coton, grain fin (cold pressed)", kit_i4: "Un ruban de masquage", kit_i5: "Un petit chevalet", kit_i6: "Un crayon à papier et une gomme",
       fourmi_d1: "Mardi 1er décembre", fourmi_d2: "Mardi 15 décembre",
       resa_label: "Réservation", resa_titre: "Réserver une place",
       resa_lead: "Choisissez votre atelier, je vous confirme la réservation par e-mail ou WhatsApp.",
@@ -775,7 +817,8 @@
         carteFaon: "acheter la carte « Le faon aux guirlandes » (8 €).",
         bon15: "offrir le bon cadeau d'un atelier (15 €).",
         bon30: "offrir le bon cadeau de deux cours (30 €).",
-        bon48: "offrir le bon cadeau de quatre cours (48 €)."
+        bon48: "offrir le bon cadeau de quatre cours (48 €).",
+        kit: "acheter le kit aquarelle (45 €)."
       },
       alt_portrait: "Portrait de Rickart, peintre aquarelliste",
       bon_carte: "Accompagné d'une carte peinte à la main à offrir.",
@@ -803,6 +846,7 @@
       fourmi_i1: "Creating a Christmas card", fourmi_i2: "Shared board and drink", fourmi_i2b: "included",
       fourmi_note: "Limited places, booking recommended.",
       nav_reservation: "Book",
+      nav_kit: "Kit", kit_label: "Watercolour kit", kit_titre: "Everything you need to start painting", kit_lead: "The materials I use in my workshops, gathered in a kit ready to give or keep.", kit_contenu: "What's inside", kit_alt: "Watercolour kit: brushes, Winsor & Newton Cotman paint box, sketchbook, tape, easel, pencil and eraser", kit_i1: "A set of brushes", kit_i2: "A Winsor & Newton Cotman watercolour box", kit_i3: "A 100% cotton cold-pressed sketchbook", kit_i4: "Masking tape", kit_i5: "A small easel", kit_i6: "A pencil and an eraser",
       fourmi_d1: "Tuesday 1 December", fourmi_d2: "Tuesday 15 December",
       resa_label: "Booking", resa_titre: "Book a place",
       resa_lead: "Choose your workshop and I will confirm your booking by email or WhatsApp.",
@@ -848,7 +892,8 @@
         carteFaon: "buy the card “The fawn with fairy lights” (8 €).",
         bon15: "give the one-workshop gift voucher (15 €).",
         bon30: "give the two-class gift voucher (30 €).",
-        bon48: "give the four-class gift voucher (48 €)."
+        bon48: "give the four-class gift voucher (48 €).",
+        kit: "buy the watercolour kit (45 €)."
       },
       alt_portrait: "Portrait of Rickart, watercolour painter",
       bon_carte: "Comes with a hand-painted card to give.",
@@ -876,6 +921,7 @@
       fourmi_i1: "Creación de una tarjeta de Navidad", fourmi_i2: "Tabla para compartir y bebida", fourmi_i2b: "incluidas",
       fourmi_note: "Plazas limitadas, se recomienda reservar.",
       nav_reservation: "Reservar",
+      nav_kit: "Kit", kit_label: "Kit de acuarela", kit_titre: "Todo para empezar a pintar", kit_lead: "El material que uso en mis talleres, reunido en un kit listo para regalar o regalarte.", kit_contenu: "Contenido del kit", kit_alt: "Kit de acuarela: pinceles, caja Winsor & Newton Cotman, cuaderno, cinta, caballete, lápiz y goma", kit_i1: "Un set de pinceles", kit_i2: "Una caja de acuarelas Winsor & Newton Cotman", kit_i3: "Un cuaderno 100 % algodón, grano fino (cold pressed)", kit_i4: "Una cinta de enmascarar", kit_i5: "Un pequeño caballete", kit_i6: "Un lápiz y una goma",
       fourmi_d1: "Martes 1 de diciembre", fourmi_d2: "Martes 15 de diciembre",
       resa_label: "Reserva", resa_titre: "Reservar una plaza",
       resa_lead: "Elige tu taller y te confirmo la reserva por e-mail o WhatsApp.",
@@ -921,7 +967,8 @@
         carteFaon: "comprar la tarjeta «El cervatillo con guirnaldas» (8 €).",
         bon15: "regalar el bono de un taller (15 €).",
         bon30: "regalar el bono de dos clases (30 €).",
-        bon48: "regalar el bono de cuatro clases (48 €)."
+        bon48: "regalar el bono de cuatro clases (48 €).",
+        kit: "comprar el kit de acuarela (45 €)."
       },
       alt_portrait: "Retrato de Rickart, pintor de acuarela",
       bon_carte: "Incluye una tarjeta pintada a mano para regalar.",
