@@ -310,6 +310,39 @@
   .bon .btn { margin-top: 1.6rem; }
 
   /* ---------- Contact ---------- */
+  /* ---------- Formulaire de réservation ---------- */
+  .formulaire {
+    max-width: 680px; margin: 0 auto; background: var(--papier);
+    border: 1px solid var(--ligne); padding: clamp(2rem, 5vw, 3.2rem);
+  }
+  .formulaire .rangee { display: grid; grid-template-columns: 1fr 1fr; gap: 1.4rem; }
+  @media (max-width: 640px) { .formulaire .rangee { grid-template-columns: 1fr; } }
+  .champ { display: flex; flex-direction: column; margin-bottom: 1.4rem; }
+  .champ label {
+    font-family: var(--sans); font-size: .7rem; letter-spacing: .22em; text-transform: uppercase;
+    color: var(--gris); margin-bottom: .5rem;
+  }
+  .champ input, .champ select, .champ textarea {
+    font-family: var(--serif); font-size: 1.15rem; color: var(--encre);
+    background: transparent; border: none; border-bottom: 1px solid var(--ligne);
+    padding: .5rem 0; border-radius: 0; outline: none; transition: border-color .3s;
+    -webkit-appearance: none; appearance: none;
+  }
+  .champ select {
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23a8844f'/%3E%3C/svg%3E") no-repeat right .2rem center;
+    padding-right: 1.6rem; cursor: pointer;
+  }
+  .champ textarea { resize: vertical; min-height: 5.5rem; }
+  .champ input:focus, .champ select:focus, .champ textarea:focus { border-color: var(--or); }
+  .formulaire .btn { margin-top: .6rem; }
+  .formulaire .mention { font-size: .95rem; font-style: italic; color: var(--gris); margin-top: 1.4rem; }
+  .pot-de-miel { position: absolute; left: -9999px; }
+  .merci {
+    max-width: 680px; margin: 0 auto 2.4rem; text-align: center; padding: 1.6rem;
+    border: 1px solid var(--or-clair); background: rgba(220, 199, 164, .18); font-style: italic;
+  }
+  .merci[hidden] { display: none; }
+
   .contact { text-align: center; }
   .contact .lead { margin: 1.2rem auto 0; }
   .portrait {
@@ -349,6 +382,7 @@
         <li><a href="#galerie" data-i18n="nav_oeuvres">Œuvres</a></li>
         <li><a href="#cartes" data-i18n="nav_cartes">Cartes de Noël</a></li>
         <li><a href="#bons" data-i18n="nav_bons">Bons cadeaux</a></li>
+        <li><a href="#reservation" data-i18n="nav_reservation">Réserver</a></li>
         <li><a href="#contact" data-i18n="nav_contact">Contact</a></li>
       </ul>
     </nav>
@@ -556,6 +590,63 @@
 </section>
 
 <!-- ============ CONTACT ============ -->
+<!-- ============ RÉSERVATION ============ -->
+<section id="reservation">
+  <div class="wrap">
+    <div class="entete reveal">
+      <p class="label" data-i18n="resa_label"></p>
+      <h2 data-i18n="resa_titre"></h2>
+      <p class="lead" data-i18n="resa_lead"></p>
+    </div>
+
+    <p class="merci" id="merci" hidden data-i18n="resa_merci"></p>
+
+    <!-- Les demandes sont envoyées par FormSubmit (formsubmit.co) à l'adresse ci-dessous -->
+    <form class="formulaire reveal" id="form-resa" action="https://formsubmit.co/rbarrigaponcedeleon@gmail.com" method="POST">
+      <input type="hidden" name="_subject" value="Nouvelle réservation – Atelier Aquarelle Rickart">
+      <input type="hidden" name="_template" value="table">
+      <input type="hidden" name="_next" id="resa-next" value="">
+      <input type="hidden" name="Langue" id="resa-langue" value="fr">
+      <input type="text" name="_honey" class="pot-de-miel" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+      <div class="rangee">
+        <div class="champ">
+          <label for="resa-nom" data-i18n="resa_nom"></label>
+          <input id="resa-nom" name="Nom" type="text" required autocomplete="name">
+        </div>
+        <div class="champ">
+          <label for="resa-email" data-i18n="resa_email"></label>
+          <input id="resa-email" name="email" type="email" required autocomplete="email">
+        </div>
+      </div>
+
+      <div class="rangee">
+        <div class="champ">
+          <label for="resa-tel" data-i18n="resa_tel"></label>
+          <input id="resa-tel" name="Téléphone" type="tel" autocomplete="tel">
+        </div>
+        <div class="champ">
+          <label for="resa-personnes" data-i18n="resa_personnes"></label>
+          <input id="resa-personnes" name="Personnes" type="number" min="1" max="20" value="1" required>
+        </div>
+      </div>
+
+      <div class="champ">
+        <label for="resa-seance" data-i18n="resa_seance"></label>
+        <select id="resa-seance" name="Atelier" required></select>
+      </div>
+
+      <div class="champ">
+        <label for="resa-message" data-i18n="resa_message"></label>
+        <textarea id="resa-message" name="Message" rows="3"></textarea>
+      </div>
+
+      <button class="btn plein" type="submit" data-i18n="resa_envoyer"></button>
+      <p class="mention" data-i18n="resa_mention"></p>
+    </form>
+  </div>
+</section>
+
 <section id="contact" class="contact" style="background: var(--papier);">
   <div class="wrap reveal">
     <div class="portrait"><img src="assets/portrait-rickart.jpg" data-i18n-alt="alt_portrait" alt="" loading="lazy"></div>
@@ -628,6 +719,15 @@
       fourmi_label: "Antibes · Spécial Noël", fourmi_horaire: "Mardis 1er et 15 décembre, 19h – 21h",
       fourmi_i1: "Création d'une carte de Noël", fourmi_i2: "Planche à partager et boisson", fourmi_i2b: "incluses",
       fourmi_note: "Places limitées, réservation conseillée.",
+      nav_reservation: "Réserver",
+      fourmi_d1: "Mardi 1er décembre", fourmi_d2: "Mardi 15 décembre",
+      resa_label: "Réservation", resa_titre: "Réserver une place",
+      resa_lead: "Choisissez votre atelier, je vous confirme la réservation par e-mail ou WhatsApp.",
+      resa_nom: "Nom", resa_email: "E-mail", resa_tel: "Téléphone", resa_personnes: "Nombre de personnes",
+      resa_seance: "Atelier et date", resa_choisir: "Choisir un atelier", resa_autre: "Autre demande (bon cadeau, carte…)",
+      resa_message: "Message (facultatif)", resa_envoyer: "Envoyer la demande",
+      resa_mention: "Le paiement se fait sur place ou après confirmation.",
+      resa_merci: "Merci, votre demande est bien envoyée. Je vous réponds très vite.",
       juan_titre: "En face du Palais des Congrès", juan_horaire: "Mercredi, 19h – 20h30",
       juan_d1: "Mercredi 2 décembre", juan_d2: "Mercredi 9 décembre", juan_d3: "Mercredi 16 décembre",
       galerie_label: "Œuvres", galerie_titre: "Un regard sur le papier",
@@ -689,6 +789,15 @@
       fourmi_label: "Antibes · Christmas special", fourmi_horaire: "Tuesdays 1 and 15 December, 7 – 9 pm",
       fourmi_i1: "Creating a Christmas card", fourmi_i2: "Shared board and drink", fourmi_i2b: "included",
       fourmi_note: "Limited places, booking recommended.",
+      nav_reservation: "Book",
+      fourmi_d1: "Tuesday 1 December", fourmi_d2: "Tuesday 15 December",
+      resa_label: "Booking", resa_titre: "Book a place",
+      resa_lead: "Choose your workshop and I will confirm your booking by email or WhatsApp.",
+      resa_nom: "Name", resa_email: "Email", resa_tel: "Phone", resa_personnes: "Number of people",
+      resa_seance: "Workshop and date", resa_choisir: "Choose a workshop", resa_autre: "Other request (gift voucher, card…)",
+      resa_message: "Message (optional)", resa_envoyer: "Send request",
+      resa_mention: "Payment on site or after confirmation.",
+      resa_merci: "Thank you, your request has been sent. I will reply very soon.",
       juan_titre: "Opposite the Palais des Congrès", juan_horaire: "Wednesday, 7 – 8:30 pm",
       juan_d1: "Wednesday 2 December", juan_d2: "Wednesday 9 December", juan_d3: "Wednesday 16 December",
       galerie_label: "Artworks", galerie_titre: "A glimpse on paper",
@@ -750,6 +859,15 @@
       fourmi_label: "Antibes · Especial Navidad", fourmi_horaire: "Martes 1 y 15 de diciembre, 19h – 21h",
       fourmi_i1: "Creación de una tarjeta de Navidad", fourmi_i2: "Tabla para compartir y bebida", fourmi_i2b: "incluidas",
       fourmi_note: "Plazas limitadas, se recomienda reservar.",
+      nav_reservation: "Reservar",
+      fourmi_d1: "Martes 1 de diciembre", fourmi_d2: "Martes 15 de diciembre",
+      resa_label: "Reserva", resa_titre: "Reservar una plaza",
+      resa_lead: "Elige tu taller y te confirmo la reserva por e-mail o WhatsApp.",
+      resa_nom: "Nombre", resa_email: "E-mail", resa_tel: "Teléfono", resa_personnes: "Número de personas",
+      resa_seance: "Taller y fecha", resa_choisir: "Elegir un taller", resa_autre: "Otra solicitud (bono regalo, tarjeta…)",
+      resa_message: "Mensaje (opcional)", resa_envoyer: "Enviar la solicitud",
+      resa_mention: "El pago se hace en el lugar o tras la confirmación.",
+      resa_merci: "Gracias, tu solicitud se ha enviado. Te respondo muy pronto.",
       juan_titre: "Frente al Palais des Congrès", juan_horaire: "Miércoles, 19h – 20h30",
       juan_d1: "Miércoles 2 de diciembre", juan_d2: "Miércoles 9 de diciembre", juan_d3: "Miércoles 16 de diciembre",
       galerie_label: "Obras", galerie_titre: "Una mirada sobre el papel",
@@ -817,6 +935,7 @@
     document.querySelectorAll("[data-i18n-aria]").forEach(el => { el.setAttribute("aria-label", t[el.dataset.i18nAria]); });
     majLiens();
     majLivre();
+    majFormulaire();
   }
 
   function majLiens() {
@@ -907,6 +1026,51 @@
   });
 
   montrer(0);
+
+  /* ----------------------------------------------------------------
+     FORMULAIRE DE RÉSERVATION
+     Pour ajouter une séance : une ligne ici (date ISO + lieu + clé du texte de date).
+     Les séances passées disparaissent automatiquement de la liste.
+     ---------------------------------------------------------------- */
+  const SEANCES = [
+    { date: "2026-11-30", lieu: "Biot · La Douce Vie", cle: "biot_d1" },
+    { date: "2026-12-01", lieu: "Antibes · La Fourmilière (Noël)", cle: "fourmi_d1" },
+    { date: "2026-12-02", lieu: "Juan-les-Pins", cle: "juan_d1" },
+    { date: "2026-12-07", lieu: "Biot · La Douce Vie", cle: "biot_d2" },
+    { date: "2026-12-09", lieu: "Juan-les-Pins", cle: "juan_d2" },
+    { date: "2026-12-14", lieu: "Biot · La Douce Vie", cle: "biot_d3" },
+    { date: "2026-12-15", lieu: "Antibes · La Fourmilière (Noël)", cle: "fourmi_d2" },
+    { date: "2026-12-16", lieu: "Juan-les-Pins", cle: "juan_d3" }
+  ];
+
+  function majFormulaire() {
+    const select = document.getElementById("resa-seance");
+    if (!select) return;
+    const t = T[langActuelle];
+    const choix = select.value;
+    const auj = new Date(); auj.setHours(0, 0, 0, 0);
+    select.innerHTML = "";
+    const vide = new Option(t.resa_choisir, "");
+    vide.disabled = true; vide.selected = true;
+    select.add(vide);
+    SEANCES.filter(s => new Date(s.date + "T23:59:59") >= auj).forEach(s => {
+      // la valeur envoyée par e-mail reste en français
+      select.add(new Option(`${s.lieu} — ${t[s.cle]}`, `${s.lieu} — ${T.fr[s.cle]}`));
+    });
+    select.add(new Option(t.resa_autre, T.fr.resa_autre));
+    if (choix) select.value = choix;
+    document.getElementById("resa-langue").value = langActuelle;
+    // retour sur le site après l'envoi, avec message de remerciement
+    const retour = new URL(window.location.href);
+    retour.search = `?lang=${langActuelle}&envoye=1`;
+    retour.hash = "reservation";
+    document.getElementById("resa-next").value = retour.href;
+  }
+
+  if (new URLSearchParams(window.location.search).get("envoye") === "1") {
+    document.getElementById("merci").hidden = false;
+    setTimeout(() => document.getElementById("reservation").scrollIntoView(), 300);
+  }
 
   // Langue initiale : ?lang= dans l'URL, sinon langue du navigateur, sinon français
   (function () {
