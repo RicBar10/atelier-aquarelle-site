@@ -258,6 +258,32 @@
     background: transparent; padding: 0; cursor: pointer; transition: background .4s;
   }
   .points button.actif { background: var(--or); }
+  .points { flex-wrap: wrap; justify-content: center; max-width: 60vw; }
+  .points button { width: 7px; height: 7px; }
+
+  /* Choix de la vue : carnet ou grille */
+  .vues { display: flex; justify-content: center; gap: 2rem; margin: -2.4rem 0 2.6rem; }
+  .vues button {
+    background: none; border: none; cursor: pointer; padding: 0 0 .3rem;
+    font-family: var(--sans); font-size: .72rem; letter-spacing: .25em; text-transform: uppercase;
+    color: var(--gris); border-bottom: 1px solid transparent; transition: color .3s, border-color .3s;
+  }
+  .vues button:hover { color: var(--or); }
+  .vues button.actif { color: var(--or); border-color: var(--or); }
+
+  /* Vue grille */
+  .grille-oeuvres { columns: 3 260px; column-gap: 1.6rem; }
+  .grille-oeuvres[hidden], #commandes-livre[hidden], .livre[hidden] { display: none !important; }
+  .grille-oeuvres figure {
+    break-inside: avoid; margin: 0 0 1.6rem; background: #fff; padding: 10px 10px 0;
+    border: 1px solid var(--ligne); transition: transform .5s ease, box-shadow .5s ease;
+  }
+  .grille-oeuvres figure:hover { transform: translateY(-4px); box-shadow: 0 24px 50px -30px rgba(31, 27, 23, .4); }
+  .grille-oeuvres img { width: 100%; height: auto; }
+  .grille-oeuvres figcaption {
+    padding: .8rem .2rem 1rem; font-family: var(--sans); font-size: .7rem;
+    letter-spacing: .2em; text-transform: uppercase; color: var(--gris);
+  }
 
   @media (max-width: 760px) {
     .double { grid-template-columns: 1fr; min-height: 0; }
@@ -475,42 +501,15 @@
       <p class="lead" data-i18n="galerie_lead"></p>
     </div>
 
-    <div class="livre reveal" id="livre" tabindex="0" data-i18n-aria="livre_label">
-      <div class="double" hidden>
-        <div class="page gauche">
-          <img src="assets/carte-bonhomme-de-neige.jpg" data-i18n-alt="alt_bonhommes" alt="" loading="lazy">
-        </div>
-        <div class="page droite">
-          <p class="numero">I</p>
-          <h3 data-i18n="cap_bonhommes"></h3>
-          <p data-i18n="desc_bonhommes"></p>
-          <p class="folio"></p>
-        </div>
-      </div>
-      <div class="double" hidden>
-        <div class="page gauche">
-          <img src="assets/carte-rouge-gorge.jpg" data-i18n-alt="alt_rouge" alt="" loading="lazy">
-        </div>
-        <div class="page droite">
-          <p class="numero">II</p>
-          <h3 data-i18n="cap_rouge"></h3>
-          <p data-i18n="desc_rouge"></p>
-          <p class="folio"></p>
-        </div>
-      </div>
-      <div class="double" hidden>
-        <div class="page gauche">
-          <img src="assets/carte-faon.jpg" data-i18n-alt="alt_faon" alt="" loading="lazy">
-        </div>
-        <div class="page droite">
-          <p class="numero">III</p>
-          <h3 data-i18n="cap_faon"></h3>
-          <p data-i18n="desc_faon"></p>
-          <p class="folio"></p>
-        </div>
-      </div>
+    <div class="vues reveal" role="group" data-i18n-aria="vue_label">
+      <button type="button" data-vue="carnet" class="actif" data-i18n="vue_carnet"></button>
+      <button type="button" data-vue="grille" data-i18n="vue_grille"></button>
     </div>
-    <div class="commandes reveal">
+
+    <div class="livre reveal" id="livre" tabindex="0" data-i18n-aria="livre_label"></div>
+    <div class="grille-oeuvres" id="grille-oeuvres" hidden></div>
+
+    <div class="commandes reveal" id="commandes-livre">
       <button class="fleche" id="precedent" type="button" data-i18n-aria="prev_label">‹</button>
       <div class="points" id="points"></div>
       <button class="fleche" id="suivant" type="button" data-i18n-aria="next_label">›</button>
@@ -744,6 +743,7 @@
       juan_titre: "En face du Palais des Congrès", juan_horaire: "Mercredi, 19h – 20h30",
       juan_d1: "Mercredi 2 décembre", juan_d2: "Mercredi 9 décembre", juan_d3: "Mercredi 16 décembre",
       galerie_label: "Œuvres", galerie_titre: "Un regard sur le papier",
+      vue_carnet: "Carnet", vue_grille: "Grille", vue_label: "Affichage des œuvres",
       galerie_lead: "Des couleurs qui coulent, des silhouettes qui respirent.",
       cap_bonhommes: "Hiver à deux", cap_rouge: "Le rouge-gorge au bonnet", cap_faon: "Le faon aux guirlandes",
       alt_bonhommes: "Deux bonhommes de neige en aquarelle, bonnets et écharpes, sapins en arrière-plan",
@@ -816,6 +816,7 @@
       juan_titre: "Opposite the Palais des Congrès", juan_horaire: "Wednesday, 7 – 8:30 pm",
       juan_d1: "Wednesday 2 December", juan_d2: "Wednesday 9 December", juan_d3: "Wednesday 16 December",
       galerie_label: "Artworks", galerie_titre: "A glimpse on paper",
+      vue_carnet: "Notebook", vue_grille: "Grid", vue_label: "Artwork view",
       galerie_lead: "Colours that flow, figures that breathe.",
       cap_bonhommes: "Winter for two", cap_rouge: "The robin in a bonnet", cap_faon: "The fawn with fairy lights",
       alt_bonhommes: "Two watercolour snowmen in bonnets and scarves, fir trees in the background",
@@ -888,6 +889,7 @@
       juan_titre: "Frente al Palais des Congrès", juan_horaire: "Miércoles, 19h – 20h30",
       juan_d1: "Miércoles 2 de diciembre", juan_d2: "Miércoles 9 de diciembre", juan_d3: "Miércoles 16 de diciembre",
       galerie_label: "Obras", galerie_titre: "Una mirada sobre el papel",
+      vue_carnet: "Cuaderno", vue_grille: "Cuadrícula", vue_label: "Vista de las obras",
       galerie_lead: "Colores que fluyen, figuras que respiran.",
       cap_bonhommes: "Invierno a dos", cap_rouge: "El petirrojo con gorro", cap_faon: "El cervatillo con guirnaldas",
       alt_bonhommes: "Dos muñecos de nieve en acuarela, con gorros y bufandas, abetos al fondo",
@@ -989,6 +991,120 @@
   /* ----------------------------------------------------------------
      LIVRE DES ŒUVRES : feuilletage page par page
      ---------------------------------------------------------------- */
+  // Pour ajouter une œuvre : mettre l'image dans assets/oeuvres/ et ajouter une ligne ici.
+  const OEUVRES = [
+    { img: "assets/oeuvres/colibri.jpg", id: "colibri",
+      fr: ["Colibri", "En plein vol, entre éclaboussures et couleurs vives."],
+      en: ["Hummingbird", "In mid-flight, among splashes and bright colours."],
+      es: ["Colibrí", "En pleno vuelo, entre salpicaduras y colores vivos."] },
+    { img: "assets/oeuvres/negresco.jpg", id: "negresco",
+      fr: ["Promenade des Anglais", "Le Negresco et les palmiers de Nice, au coucher du soleil."],
+      en: ["Promenade des Anglais", "The Negresco and the palm trees of Nice at sunset."],
+      es: ["Promenade des Anglais", "El Negresco y las palmeras de Niza al atardecer."] },
+    { img: "assets/oeuvres/coucher-lac.jpg", id: "lac",
+      fr: ["Coucher de soleil sur le lac", "Des pins en silhouette sous un ciel en feu."],
+      en: ["Sunset over the lake", "Pines in silhouette under a blazing sky."],
+      es: ["Atardecer en el lago", "Pinos en silueta bajo un cielo encendido."] },
+    { img: "assets/oeuvres/port-arbres.jpg", id: "port",
+      fr: ["Le port sous les arbres", "Des voiliers amarrés sur une rivière tranquille."],
+      en: ["Harbour under the trees", "Sailboats moored on a quiet river."],
+      es: ["El puerto bajo los árboles", "Veleros amarrados en un río tranquilo."] },
+    { img: "assets/oeuvres/girafes.jpg", id: "girafes",
+      fr: ["Girafes au crépuscule", "Une mère et son petit sous un ciel violet."],
+      en: ["Giraffes at dusk", "A mother and her calf under a violet sky."],
+      es: ["Jirafas al anochecer", "Una madre y su cría bajo un cielo violeta."] },
+    { img: "assets/oeuvres/bateau-crepuscule.jpg", id: "bateau",
+      fr: ["Bateau au crépuscule", "Un mât qui se reflète dans l'eau calme du soir."],
+      en: ["Boat at dusk", "A mast reflected in the calm evening water."],
+      es: ["Barco al atardecer", "Un mástil reflejado en el agua tranquila de la tarde."] },
+    { img: "assets/oeuvres/voilier-rose.jpg", id: "voilier",
+      fr: ["Voilier rose", "Un voilier seul sur une mer pastel."],
+      en: ["Pink sailboat", "A lone sailboat on a pastel sea."],
+      es: ["Velero rosa", "Un velero solitario en un mar pastel."] },
+    { img: "assets/oeuvres/arbre-maison.jpg", id: "arbre",
+      fr: ["L'arbre et la maison", "La lumière orangée du soir derrière un grand arbre."],
+      en: ["The tree and the house", "Orange evening light behind a tall tree."],
+      es: ["El árbol y la casa", "La luz anaranjada de la tarde tras un gran árbol."] },
+    { img: "assets/oeuvres/pluie.jpg", id: "pluie",
+      fr: ["Jour de pluie", "Feuilles mouillées et pierres luisantes."],
+      en: ["Rainy day", "Wet leaves and glistening stones."],
+      es: ["Día de lluvia", "Hojas mojadas y piedras relucientes."] },
+    { img: "assets/oeuvres/trois-oiseaux.jpg", id: "oiseaux",
+      fr: ["Trois oiseaux", "Rose et indigo, posés sur une branche."],
+      en: ["Three birds", "Pink and indigo, perched on a branch."],
+      es: ["Tres pájaros", "Rosa e índigo, posados en una rama."] },
+    { img: "assets/oeuvres/fleurs-roses.jpg", id: "fleurs",
+      fr: ["Fleurs roses", "Une branche en fleurs, peinte sur papier coton."],
+      en: ["Pink flowers", "A flowering branch, painted on cotton paper."],
+      es: ["Flores rosas", "Una rama en flor, pintada sobre papel de algodón."] },
+    { img: "assets/oeuvres/maison-champignon.jpg", id: "champignon",
+      fr: ["La maison champignon", "Un petit refuge de conte au milieu de l'herbe."],
+      en: ["The mushroom house", "A little fairy-tale home in the grass."],
+      es: ["La casa hongo", "Un pequeño refugio de cuento entre la hierba."] },
+    { img: "assets/oeuvres/calavera.jpg", id: "calavera",
+      fr: ["Calavera fleurie", "Un clin d'œil au Día de Muertos, entre fleurs et feuillage bleu."],
+      en: ["Flowered calavera", "A nod to Día de Muertos, among flowers and blue leaves."],
+      es: ["Calavera florida", "Un guiño al Día de Muertos, entre flores y follaje azul."] },
+    { img: "assets/oeuvres/citrouille.jpg", id: "citrouille",
+      fr: ["Citrouille d'automne", "Feuilles dorées et baies de saison."],
+      en: ["Autumn pumpkin", "Golden leaves and seasonal berries."],
+      es: ["Calabaza de otoño", "Hojas doradas y bayas de temporada."] },
+    { img: "assets/oeuvres/chatons.jpg", id: "chatons",
+      fr: ["Deux chatons", "Un chaton curieux et son compagnon violet."],
+      en: ["Two kittens", "A curious kitten and its violet companion."],
+      es: ["Dos gatitos", "Un gatito curioso y su compañero violeta."] },
+    { img: "assets/carte-bonhomme-de-neige.jpg", id: "bonhommes", cles: ["cap_bonhommes", "desc_bonhommes", "alt_bonhommes"] },
+    { img: "assets/carte-rouge-gorge.jpg", id: "rouge", cles: ["cap_rouge", "desc_rouge", "alt_rouge"] },
+    { img: "assets/carte-faon.jpg", id: "faon", cles: ["cap_faon", "desc_faon", "alt_faon"] }
+  ];
+
+  const ROMAINS = ["I","II","III","IV","V","VI","VII","VIII","IX","X","XI","XII","XIII","XIV","XV","XVI","XVII","XVIII","XIX","XX","XXI","XXII","XXIII","XXIV","XXV"];
+
+  // Textes des œuvres ajoutés aux traductions, puis pages du carnet et vignettes de la grille
+  (function construireOeuvres() {
+    const livreEl = document.getElementById("livre");
+    const grilleEl = document.getElementById("grille-oeuvres");
+    OEUVRES.forEach((o, k) => {
+      let [cT, cD, cA] = o.cles || [];
+      if (!o.cles) {
+        cT = `o_${o.id}_t`; cD = `o_${o.id}_d`; cA = cT;
+        ["fr", "en", "es"].forEach(l => { T[l][cT] = o[l][0]; T[l][cD] = o[l][1]; });
+      }
+      const num = ROMAINS[k] || String(k + 1);
+      livreEl.insertAdjacentHTML("beforeend", `
+        <div class="double" hidden>
+          <div class="page gauche">
+            <a class="zoom" href="${o.img}"><img src="${o.img}" data-i18n-alt="${cA}" alt="" loading="lazy"></a>
+          </div>
+          <div class="page droite">
+            <p class="numero">${num}</p>
+            <h3 data-i18n="${cT}"></h3>
+            <p data-i18n="${cD}"></p>
+            <p class="folio"></p>
+          </div>
+        </div>`);
+      grilleEl.insertAdjacentHTML("beforeend", `
+        <figure>
+          <a class="zoom" href="${o.img}"><img src="${o.img}" data-i18n-alt="${cA}" alt="" loading="lazy"></a>
+          <figcaption data-i18n="${cT}"></figcaption>
+        </figure>`);
+    });
+
+    // Bascule carnet / grille
+    const commandes = document.getElementById("commandes-livre");
+    document.querySelectorAll("[data-vue]").forEach(b => {
+      b.addEventListener("click", () => {
+        const grille = b.dataset.vue === "grille";
+        document.querySelectorAll("[data-vue]").forEach(x => x.classList.toggle("actif", x === b));
+        livreEl.hidden = grille;
+        commandes.hidden = grille;
+        grilleEl.hidden = !grille;
+        // les éléments ajoutés sont déjà visibles (pas d'animation d'apparition à rejouer)
+        [livreEl, grilleEl, commandes].forEach(el => el.classList.add("visible"));
+      });
+    });
+  })();
+
   const livre = document.getElementById("livre");
   const pages = [...livre.querySelectorAll(".double")];
   const pointsBox = document.getElementById("points");
@@ -1320,15 +1436,15 @@
       vis.classList.remove("ouverte");
     }
 
-    document.querySelectorAll(".zoom").forEach(a => {
-      a.addEventListener("click", e => {
-        e.preventDefault();
-        const img = a.querySelector("img");
-        imgGrande.src = a.getAttribute("href");
-        imgGrande.alt = img ? img.alt : "";
-        vis.classList.add("ouverte");
-        btnFermer.focus();
-      });
+    document.addEventListener("click", e => {
+      const a = e.target.closest(".zoom");
+      if (!a) return;
+      e.preventDefault();
+      const img = a.querySelector("img");
+      imgGrande.src = a.getAttribute("href");
+      imgGrande.alt = img ? img.alt : "";
+      vis.classList.add("ouverte");
+      btnFermer.focus();
     });
 
     vis.addEventListener("click", e => {
