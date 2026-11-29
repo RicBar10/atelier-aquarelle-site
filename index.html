@@ -335,6 +335,10 @@
   .champ textarea { resize: vertical; min-height: 5.5rem; }
   .champ input:focus, .champ select:focus, .champ textarea:focus { border-color: var(--or); }
   .formulaire .btn { margin-top: .6rem; }
+  .actions-resa { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem 1.2rem; }
+  .actions-resa .ou { font-style: italic; color: var(--gris); margin-top: .6rem; }
+  .btn.whatsapp { display: inline-flex; align-items: center; gap: .6rem; border-color: #25a35a; color: #1e8a4c; }
+  .btn.whatsapp:hover { background: #25a35a; border-color: #25a35a; color: #fff; }
   .formulaire .mention { font-size: .95rem; font-style: italic; color: var(--gris); margin-top: 1.4rem; }
   .pot-de-miel { position: absolute; left: -9999px; }
   .merci {
@@ -427,7 +431,7 @@
         </ul>
         <p class="prix-cle">15 € <small data-i18n="par_seance"></small></p>
         <p class="note" data-i18n="pack_48"></p>
-        <a class="btn plein" href="#" data-lien="atelierBiot" data-i18n="reserver"></a>
+        <a class="btn plein" href="#reservation" data-resa="Biot" data-i18n="reserver"></a>
       </article>
 
       <article class="carte reveal">
@@ -441,7 +445,7 @@
         </ul>
         <p class="prix-cle">30 € <small data-i18n="par_seance"></small></p>
         <p class="note" data-i18n="fourmi_note"></p>
-        <a class="btn plein" href="#" data-lien="atelierFourmiliere" data-i18n="reserver"></a>
+        <a class="btn plein" href="#reservation" data-resa="Fourmilière" data-i18n="reserver"></a>
       </article>
 
       <article class="carte reveal">
@@ -456,7 +460,7 @@
         </ul>
         <p class="prix-cle">15 € <small data-i18n="par_seance"></small></p>
         <p class="note" data-i18n="pack_48"></p>
-        <a class="btn plein" href="#" data-lien="atelierJuan" data-i18n="reserver"></a>
+        <a class="btn plein" href="#reservation" data-resa="Juan-les-Pins" data-i18n="reserver"></a>
       </article>
     </div>
   </div>
@@ -641,7 +645,14 @@
         <textarea id="resa-message" name="Message" rows="3"></textarea>
       </div>
 
-      <button class="btn plein" type="submit" data-i18n="resa_envoyer"></button>
+      <div class="actions-resa">
+        <button class="btn plein" type="submit" data-i18n="resa_envoyer"></button>
+        <span class="ou" data-i18n="resa_ou"></span>
+        <a class="btn whatsapp" id="resa-whatsapp" href="https://wa.me/33769039771" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.5-.3z"/></svg>
+          <span data-i18n="resa_whatsapp"></span>
+        </a>
+      </div>
       <p class="mention" data-i18n="resa_mention"></p>
     </form>
   </div>
@@ -715,7 +726,7 @@
       ateliers_label: "Ateliers", ateliers_titre: "Peindre, simplement",
       ateliers_lead: "Tout le matériel est fourni. Cours en français, espagnol ou anglais.",
       biot_horaire: "Lundi, 18h – 19h30", biot_d1: "Lundi 30 novembre", biot_d2: "Lundi 7 décembre", biot_d3: "Lundi 14 décembre",
-      par_seance: "la séance", pack_48: "Forfait 4 cours : 48 €", reserver: "Consulter",
+      par_seance: "la séance", pack_48: "Forfait 4 cours : 48 €", reserver: "Réserver",
       fourmi_label: "Antibes · Spécial Noël", fourmi_horaire: "Mardis 1er et 15 décembre, 19h – 21h",
       fourmi_i1: "Création d'une carte de Noël", fourmi_i2: "Planche à partager et boisson", fourmi_i2b: "incluses",
       fourmi_note: "Places limitées, réservation conseillée.",
@@ -727,6 +738,8 @@
       resa_seance: "Atelier et date", resa_choisir: "Choisir un atelier", resa_autre: "Autre demande (bon cadeau, carte…)",
       resa_message: "Message (facultatif)", resa_envoyer: "Envoyer la demande",
       resa_mention: "Le paiement se fait sur place ou après confirmation.",
+      resa_ou: "ou", resa_whatsapp: "Écrire sur WhatsApp",
+      wa_resa: "Bonjour, je souhaite réserver un atelier d'aquarelle.",
       resa_merci: "Merci, votre demande est bien envoyée. Je vous réponds très vite.",
       juan_titre: "En face du Palais des Congrès", juan_horaire: "Mercredi, 19h – 20h30",
       juan_d1: "Mercredi 2 décembre", juan_d2: "Mercredi 9 décembre", juan_d3: "Mercredi 16 décembre",
@@ -785,7 +798,7 @@
       ateliers_label: "Workshops", ateliers_titre: "Painting, simply",
       ateliers_lead: "All materials provided. Classes in French, Spanish or English.",
       biot_horaire: "Monday, 6 – 7:30 pm", biot_d1: "Monday 30 November", biot_d2: "Monday 7 December", biot_d3: "Monday 14 December",
-      par_seance: "per session", pack_48: "4-class pack: 48 €", reserver: "Enquire",
+      par_seance: "per session", pack_48: "4-class pack: 48 €", reserver: "Book",
       fourmi_label: "Antibes · Christmas special", fourmi_horaire: "Tuesdays 1 and 15 December, 7 – 9 pm",
       fourmi_i1: "Creating a Christmas card", fourmi_i2: "Shared board and drink", fourmi_i2b: "included",
       fourmi_note: "Limited places, booking recommended.",
@@ -797,6 +810,8 @@
       resa_seance: "Workshop and date", resa_choisir: "Choose a workshop", resa_autre: "Other request (gift voucher, card…)",
       resa_message: "Message (optional)", resa_envoyer: "Send request",
       resa_mention: "Payment on site or after confirmation.",
+      resa_ou: "or", resa_whatsapp: "Message on WhatsApp",
+      wa_resa: "Hello, I would like to book a watercolour workshop.",
       resa_merci: "Thank you, your request has been sent. I will reply very soon.",
       juan_titre: "Opposite the Palais des Congrès", juan_horaire: "Wednesday, 7 – 8:30 pm",
       juan_d1: "Wednesday 2 December", juan_d2: "Wednesday 9 December", juan_d3: "Wednesday 16 December",
@@ -855,7 +870,7 @@
       ateliers_label: "Talleres", ateliers_titre: "Pintar, con sencillez",
       ateliers_lead: "Todo el material incluido. Clases en francés, español o inglés.",
       biot_horaire: "Lunes, 18h – 19h30", biot_d1: "Lunes 30 de noviembre", biot_d2: "Lunes 7 de diciembre", biot_d3: "Lunes 14 de diciembre",
-      par_seance: "por sesión", pack_48: "Pack de 4 clases: 48 €", reserver: "Consultar",
+      par_seance: "por sesión", pack_48: "Pack de 4 clases: 48 €", reserver: "Reservar",
       fourmi_label: "Antibes · Especial Navidad", fourmi_horaire: "Martes 1 y 15 de diciembre, 19h – 21h",
       fourmi_i1: "Creación de una tarjeta de Navidad", fourmi_i2: "Tabla para compartir y bebida", fourmi_i2b: "incluidas",
       fourmi_note: "Plazas limitadas, se recomienda reservar.",
@@ -867,6 +882,8 @@
       resa_seance: "Taller y fecha", resa_choisir: "Elegir un taller", resa_autre: "Otra solicitud (bono regalo, tarjeta…)",
       resa_message: "Mensaje (opcional)", resa_envoyer: "Enviar la solicitud",
       resa_mention: "El pago se hace en el lugar o tras la confirmación.",
+      resa_ou: "o", resa_whatsapp: "Escribir por WhatsApp",
+      wa_resa: "Hola, quisiera reservar un taller de acuarela.",
       resa_merci: "Gracias, tu solicitud se ha enviado. Te respondo muy pronto.",
       juan_titre: "Frente al Palais des Congrès", juan_horaire: "Miércoles, 19h – 20h30",
       juan_d1: "Miércoles 2 de diciembre", juan_d2: "Miércoles 9 de diciembre", juan_d3: "Miércoles 16 de diciembre",
@@ -1060,12 +1077,31 @@
     select.add(new Option(t.resa_autre, T.fr.resa_autre));
     if (choix) select.value = choix;
     document.getElementById("resa-langue").value = langActuelle;
+    // bouton WhatsApp : reprend l'atelier choisi s'il y en a un
+    const wa = document.getElementById("resa-whatsapp");
+    const sel = select.selectedOptions[0];
+    const texte = sel && sel.value ? `${t.wa_resa} ${sel.text}` : t.wa_resa;
+    wa.href = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(texte)}`;
     // retour sur le site après l'envoi, avec message de remerciement
     const retour = new URL(window.location.href);
     retour.search = `?lang=${langActuelle}&envoye=1`;
     retour.hash = "reservation";
     document.getElementById("resa-next").value = retour.href;
   }
+
+  document.getElementById("resa-seance").addEventListener("change", majFormulaire);
+
+  // Boutons « Réserver » des ateliers : vont au formulaire avec la prochaine séance du lieu présélectionnée
+  document.querySelectorAll("[data-resa]").forEach(btn => {
+    btn.addEventListener("click", e => {
+      e.preventDefault();
+      const select = document.getElementById("resa-seance");
+      const opt = [...select.options].find(o => o.value && o.value.includes(btn.dataset.resa));
+      if (opt) { select.value = opt.value; majFormulaire(); }
+      document.getElementById("reservation").scrollIntoView({ behavior: "smooth" });
+      setTimeout(() => document.getElementById("resa-nom").focus({ preventScroll: true }), 700);
+    });
+  });
 
   if (new URLSearchParams(window.location.search).get("envoye") === "1") {
     document.getElementById("merci").hidden = false;
