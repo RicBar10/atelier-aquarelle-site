@@ -425,6 +425,12 @@
   .medias { display: grid; gap: 1.6rem; grid-template-columns: repeat(auto-fit, minmax(240px, 380px)); justify-content: center; }
   .medias figure { margin: 0; background: #fff; padding: 10px; border: 1px solid var(--ligne); box-shadow: 0 24px 50px -34px rgba(31, 27, 23, .45); }
   .medias img, .medias video { display: block; width: 100%; aspect-ratio: 3 / 4; object-fit: cover; }
+  .medias.oeuvres-eleves img { object-fit: contain; background: #fff; }
+  .medias figcaption {
+    padding: .9rem .2rem .3rem; font-family: var(--sans); font-size: .7rem;
+    letter-spacing: .2em; text-transform: uppercase; color: var(--gris);
+  }
+  .medias figcaption strong { font-weight: 500; color: var(--encre); }
 
   /* ---------- Kit aquarelle ---------- */
   .kit { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2rem, 5vw, 4.5rem); align-items: center; }
@@ -841,7 +847,7 @@
       fourmi_i1: "Création d'une carte de Noël", fourmi_i2: "Planche à partager et boisson", fourmi_i2b: "incluses",
       fourmi_note: "Places limitées, réservation conseillée.",
       nav_reservation: "Réserver",
-      nav_images: "En images", images_label: "Les ateliers en images", images_titre: "Un moment autour de la table", images_lead: "Quelques souvenirs de nos ateliers, lieu par lieu.", alt_atelier_photo: "Participants d'un atelier d'aquarelle", alt_atelier_video: "Vidéo d'un atelier d'aquarelle",
+      nav_images: "En images", onglet_eleves: "Travaux des élèves", alt_eleve: "Aquarelle réalisée en atelier par", images_label: "Les ateliers en images", images_titre: "Un moment autour de la table", images_lead: "Quelques souvenirs de nos ateliers, lieu par lieu.", alt_atelier_photo: "Participants d'un atelier d'aquarelle", alt_atelier_video: "Vidéo d'un atelier d'aquarelle",
       nav_kit: "Kit", kit_label: "Kit aquarelle", kit_titre: "Tout pour commencer à peindre", kit_lead: "Le matériel que j'utilise en atelier, réuni dans un kit prêt à offrir ou à s'offrir.", kit_contenu: "Contenu du kit", kit_alt: "Kit aquarelle : pinceaux, boîte Winsor & Newton Cotman, cahier, ruban, chevalet, crayon et gomme", kit_i1: "Un set de pinceaux", kit_i2: "Une boîte d'aquarelle Winsor & Newton Cotman", kit_i3: "Un cahier 100 % coton, grain fin (cold pressed)", kit_i4: "Un ruban de masquage", kit_i5: "Un petit chevalet", kit_i6: "Un crayon à papier et une gomme",
       fourmi_d1: "Mardi 1er décembre", fourmi_d2: "Mardi 15 décembre",
       resa_label: "Réservation", resa_titre: "Réserver une place",
@@ -917,7 +923,7 @@
       fourmi_i1: "Creating a Christmas card", fourmi_i2: "Shared board and drink", fourmi_i2b: "included",
       fourmi_note: "Limited places, booking recommended.",
       nav_reservation: "Book",
-      nav_images: "In pictures", images_label: "The workshops in pictures", images_titre: "Moments around the table", images_lead: "A few memories from our workshops, place by place.", alt_atelier_photo: "Participants in a watercolour workshop", alt_atelier_video: "Video of a watercolour workshop",
+      nav_images: "In pictures", onglet_eleves: "Students’ work", alt_eleve: "Watercolour painted in a workshop by", images_label: "The workshops in pictures", images_titre: "Moments around the table", images_lead: "A few memories from our workshops, place by place.", alt_atelier_photo: "Participants in a watercolour workshop", alt_atelier_video: "Video of a watercolour workshop",
       nav_kit: "Kit", kit_label: "Watercolour kit", kit_titre: "Everything you need to start painting", kit_lead: "The materials I use in my workshops, gathered in a kit ready to give or keep.", kit_contenu: "What's inside", kit_alt: "Watercolour kit: brushes, Winsor & Newton Cotman paint box, sketchbook, tape, easel, pencil and eraser", kit_i1: "A set of brushes", kit_i2: "A Winsor & Newton Cotman watercolour box", kit_i3: "A 100% cotton cold-pressed sketchbook", kit_i4: "Masking tape", kit_i5: "A small easel", kit_i6: "A pencil and an eraser",
       fourmi_d1: "Tuesday 1 December", fourmi_d2: "Tuesday 15 December",
       resa_label: "Booking", resa_titre: "Book a place",
@@ -993,7 +999,7 @@
       fourmi_i1: "Creación de una tarjeta de Navidad", fourmi_i2: "Tabla para compartir y bebida", fourmi_i2b: "incluidas",
       fourmi_note: "Plazas limitadas, se recomienda reservar.",
       nav_reservation: "Reservar",
-      nav_images: "En imágenes", images_label: "Los talleres en imágenes", images_titre: "Un momento alrededor de la mesa", images_lead: "Algunos recuerdos de nuestros talleres, lugar por lugar.", alt_atelier_photo: "Participantes de un taller de acuarela", alt_atelier_video: "Vídeo de un taller de acuarela",
+      nav_images: "En imágenes", onglet_eleves: "Trabajos de los alumnos", alt_eleve: "Acuarela pintada en el taller por", images_label: "Los talleres en imágenes", images_titre: "Un momento alrededor de la mesa", images_lead: "Algunos recuerdos de nuestros talleres, lugar por lugar.", alt_atelier_photo: "Participantes de un taller de acuarela", alt_atelier_video: "Vídeo de un taller de acuarela",
       nav_kit: "Kit", kit_label: "Kit de acuarela", kit_titre: "Todo para empezar a pintar", kit_lead: "El material que uso en mis talleres, reunido en un kit listo para regalar o regalarte.", kit_contenu: "Contenido del kit", kit_alt: "Kit de acuarela: pinceles, caja Winsor & Newton Cotman, cuaderno, cinta, caballete, lápiz y goma", kit_i1: "Un set de pinceles", kit_i2: "Una caja de acuarelas Winsor & Newton Cotman", kit_i3: "Un cuaderno 100 % algodón, grano fino (cold pressed)", kit_i4: "Una cinta de enmascarar", kit_i5: "Un pequeño caballete", kit_i6: "Un lápiz y una goma",
       fourmi_d1: "Martes 1 de diciembre", fourmi_d2: "Martes 15 de diciembre",
       resa_label: "Reserva", resa_titre: "Reservar una plaza",
@@ -1652,6 +1658,10 @@
       { video: "assets/ateliers/juan-video-1.mp4", poster: "assets/ateliers/juan-video-1.jpg" },
       { video: "assets/ateliers/juan-video-2.mp4", poster: "assets/ateliers/juan-video-2.jpg" },
       { video: "assets/ateliers/juan-video-3.mp4", poster: "assets/ateliers/juan-video-3.jpg" }
+    ] },
+    // Travaux des élèves : une ligne par œuvre (auteur + date au format AAAA-MM-JJ)
+    { cle: "onglet_eleves", eleves: true, medias: [
+      { img: "assets/eleves/claudine-2026-12-02.jpg", auteur: "Claudine", date: "2026-12-02" }
     ] }
   ];
 
@@ -1665,16 +1675,23 @@
     function montrerLieu(k) {
       [...lieux.children].forEach((b, i) => { b.classList.toggle("actif", i === k); b.setAttribute("aria-selected", String(i === k)); });
       const t = T[langActuelle];
-      medias.innerHTML = ENDROITS[k].medias.map(m => m.video
-        ? `<figure><video src="${m.video}" poster="${m.poster}" muted loop playsinline preload="metadata" aria-label="${t.alt_atelier_video}"></video></figure>`
-        : `<figure><a class="zoom" href="${m.img}"><img src="${m.img}" alt="${t.alt_atelier_photo}" loading="lazy"></a></figure>`
-      ).join("");
+      const locale = { fr: "fr-FR", en: "en-GB", es: "es-ES" }[langActuelle];
+      medias.classList.toggle("oeuvres-eleves", !!ENDROITS[k].eleves);
+      medias.innerHTML = ENDROITS[k].medias.map(m => {
+        if (m.video) return `<figure><video src="${m.video}" poster="${m.poster}" muted loop playsinline preload="metadata" aria-label="${t.alt_atelier_video}"></video></figure>`;
+        const date = m.date ? new Date(m.date + "T12:00:00").toLocaleDateString(locale, { day: "numeric", month: "long", year: "numeric" }) : "";
+        const alt = m.auteur ? `${t.alt_eleve} ${m.auteur}` : t.alt_atelier_photo;
+        const legende = m.auteur ? `<figcaption><strong>${m.auteur}</strong>${date ? " · " + date : ""}</figcaption>` : "";
+        return `<figure><a class="zoom" href="${m.img}"><img src="${m.img}" alt="${alt}" loading="lazy"></a>${legende}</figure>`;
+      }).join("");
       medias.querySelectorAll("video").forEach(v => lecteur.observe(v));
     }
 
     ENDROITS.forEach((e, k) => {
       const b = document.createElement("button");
-      b.type = "button"; b.setAttribute("role", "tab"); b.textContent = e.nom;
+      b.type = "button"; b.setAttribute("role", "tab");
+      if (e.cle) b.dataset.i18n = e.cle;
+      b.textContent = e.cle ? T[langActuelle][e.cle] : e.nom;
       b.addEventListener("click", () => montrerLieu(k));
       lieux.appendChild(b);
     });
