@@ -422,7 +422,7 @@
   }
   .lieux button:hover { color: var(--or); }
   .lieux button.actif { color: var(--or); border-color: var(--or); }
-  .medias { display: grid; gap: 1.6rem; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+  .medias { display: grid; gap: 1.6rem; grid-template-columns: repeat(auto-fit, minmax(240px, 380px)); justify-content: center; }
   .medias figure { margin: 0; background: #fff; padding: 10px; border: 1px solid var(--ligne); box-shadow: 0 24px 50px -34px rgba(31, 27, 23, .45); }
   .medias img, .medias video { display: block; width: 100%; aspect-ratio: 3 / 4; object-fit: cover; }
 
@@ -1647,8 +1647,11 @@
       { video: "assets/ateliers/biot-video.mp4", poster: "assets/ateliers/biot-video.jpg" },
       { img: "assets/ateliers/biot-1.jpg" },
       { img: "assets/ateliers/biot-2.jpg" }
+    ] },
+    { nom: "Juan-les-Pins", medias: [
+      { video: "assets/ateliers/juan-video-1.mp4", poster: "assets/ateliers/juan-video-1.jpg" },
+      { video: "assets/ateliers/juan-video-2.mp4", poster: "assets/ateliers/juan-video-2.jpg" }
     ] }
-    // { nom: "Juan-les-Pins", medias: [ { img: "assets/ateliers/juan-1.jpg" } ] }
   ];
 
   (function () {
