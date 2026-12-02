@@ -72,7 +72,32 @@
   .langues { display: flex; gap: .8rem; border-left: 1px solid var(--ligne); padding-left: 1.4rem; }
   .langues button { background: none; border: none; cursor: pointer; padding: 0; }
   .langues button.actif { opacity: 1; color: var(--or); border-bottom: 1px solid var(--or); }
-  @media (max-width: 900px) { nav ul { display: none; } }
+  /* Menu mobile : bouton à trois traits */
+  .burger {
+    display: none; width: 40px; height: 40px; padding: 10px 8px; margin-left: .4rem;
+    background: none; border: none; cursor: pointer; flex-direction: column; justify-content: space-between;
+  }
+  .burger span { display: block; height: 1px; background: var(--encre); transition: transform .35s, opacity .35s; }
+  @media (max-width: 900px) {
+    .burger { display: flex; }
+    nav ul {
+      position: fixed; top: 0; left: 0; right: 0; z-index: -1;
+      flex-direction: column; align-items: center; gap: 1.6rem;
+      padding: 5.6rem 1.5rem 2.6rem;
+      background: rgba(247, 243, 236, .98); backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--ligne); box-shadow: 0 30px 60px -40px rgba(31, 27, 23, .4);
+      transform: translateY(-100%); opacity: 0; pointer-events: none;
+      transition: transform .45s ease, opacity .45s ease;
+    }
+    nav ul a { font-size: .85rem; }
+    header.top.menu-ouvert nav ul { transform: none; opacity: 1; pointer-events: auto; }
+    header.top.menu-ouvert .burger span:nth-child(1) { transform: translateY(9.5px) rotate(45deg); }
+    header.top.menu-ouvert .burger span:nth-child(2) { opacity: 0; }
+    header.top.menu-ouvert .burger span:nth-child(3) { transform: translateY(-9.5px) rotate(-45deg); }
+    .langues { padding-left: 1rem; gap: .6rem; }
+    .haut-droite { gap: .6rem; }
+    .brand { white-space: nowrap; font-size: 1.2rem; }
+  }
 
   /* ---------- Hero ---------- */
   .hero {
@@ -417,7 +442,7 @@
   <a class="brand" href="#haut">Rickart <em>aquarelle</em></a>
   <div class="haut-droite">
     <nav aria-label="Navigation principale">
-      <ul>
+      <ul id="menu-principal">
         <li><a href="#ateliers" data-i18n="nav_ateliers">Ateliers</a></li>
         <li><a href="#galerie" data-i18n="nav_oeuvres">Œuvres</a></li>
         <li><a href="#cartes" data-i18n="nav_cartes">Cartes de Noël</a></li>
@@ -432,6 +457,9 @@
       <button type="button" data-lang="en">EN</button>
       <button type="button" data-lang="es">ES</button>
     </div>
+    <button class="burger" id="burger" type="button" aria-expanded="false" aria-controls="menu-principal" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
   </div>
 </header>
 
@@ -1557,6 +1585,19 @@
     document.addEventListener("keydown", e => {
       if (e.key === "Escape") fermer();
     });
+  })();
+
+  /* Menu mobile */
+  (function () {
+    const entete = document.querySelector("header.top");
+    const burger = document.getElementById("burger");
+    const fermerMenu = () => { entete.classList.remove("menu-ouvert"); burger.setAttribute("aria-expanded", "false"); };
+    burger.addEventListener("click", () => {
+      const ouvert = entete.classList.toggle("menu-ouvert");
+      burger.setAttribute("aria-expanded", String(ouvert));
+    });
+    document.querySelectorAll("#menu-principal a").forEach(a => a.addEventListener("click", fermerMenu));
+    document.addEventListener("keydown", e => { if (e.key === "Escape") fermerMenu(); });
   })();
 
   // Apparition douce
