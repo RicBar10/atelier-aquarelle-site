@@ -76,7 +76,9 @@
   .brand { font-family: var(--serif); font-size: 1.45rem; letter-spacing: 0.04em; }
   .brand em { color: var(--or); font-style: italic; }
   .haut-droite { display: flex; align-items: center; gap: 2rem; }
-  nav ul { list-style: none; display: flex; gap: 2rem; }
+  nav ul { list-style: none; display: flex; gap: 1.6rem; }
+  nav a { white-space: nowrap; }
+  .brand { white-space: nowrap; }
   nav a, .langues button {
     font-family: var(--sans); font-size: 0.72rem; letter-spacing: 0.22em;
     text-transform: uppercase; color: var(--encre); opacity: .75; transition: opacity .3s, color .3s;
@@ -91,7 +93,7 @@
     background: none; border: none; cursor: pointer; flex-direction: column; justify-content: space-between;
   }
   .burger span { display: block; height: 1px; background: var(--encre); transition: transform .35s, opacity .35s; }
-  @media (max-width: 900px) {
+  @media (max-width: 1360px) {
     .burger { display: flex; }
     nav ul {
       position: fixed; top: 0; left: 0; right: 0; z-index: -1;
@@ -411,6 +413,19 @@
   }
   .merci[hidden] { display: none; }
 
+  /* ---------- Les ateliers en images ---------- */
+  .lieux { display: flex; justify-content: center; flex-wrap: wrap; gap: 1rem 2rem; margin: -2.4rem 0 2.6rem; }
+  .lieux button {
+    background: none; border: none; cursor: pointer; padding: 0 0 .3rem;
+    font-family: var(--sans); font-size: .72rem; letter-spacing: .25em; text-transform: uppercase;
+    color: var(--gris); border-bottom: 1px solid transparent; transition: color .3s, border-color .3s;
+  }
+  .lieux button:hover { color: var(--or); }
+  .lieux button.actif { color: var(--or); border-color: var(--or); }
+  .medias { display: grid; gap: 1.6rem; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+  .medias figure { margin: 0; background: #fff; padding: 10px; border: 1px solid var(--ligne); box-shadow: 0 24px 50px -34px rgba(31, 27, 23, .45); }
+  .medias img, .medias video { display: block; width: 100%; aspect-ratio: 3 / 4; object-fit: cover; }
+
   /* ---------- Kit aquarelle ---------- */
   .kit { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2rem, 5vw, 4.5rem); align-items: center; }
   @media (max-width: 800px) { .kit { grid-template-columns: 1fr; } }
@@ -457,6 +472,7 @@
     <nav aria-label="Navigation principale">
       <ul id="menu-principal">
         <li><a href="#ateliers" data-i18n="nav_ateliers">Ateliers</a></li>
+        <li><a href="#images" data-i18n="nav_images">En images</a></li>
         <li><a href="#galerie" data-i18n="nav_oeuvres">Œuvres</a></li>
         <li><a href="#cartes" data-i18n="nav_cartes">Cartes de Noël</a></li>
         <li><a href="#bons" data-i18n="nav_bons">Bons cadeaux</a></li>
@@ -545,6 +561,19 @@
 </section>
 
 <!-- ============ GALERIE ============ -->
+<!-- ============ LES ATELIERS EN IMAGES ============ -->
+<section id="images">
+  <div class="wrap">
+    <div class="entete reveal">
+      <p class="label" data-i18n="images_label"></p>
+      <h2 data-i18n="images_titre"></h2>
+      <p class="lead" data-i18n="images_lead"></p>
+    </div>
+    <div class="lieux reveal" id="lieux" role="tablist"></div>
+    <div class="medias reveal" id="medias"></div>
+  </div>
+</section>
+
 <section id="galerie" style="background: var(--papier);">
   <div class="wrap">
     <div class="entete reveal">
@@ -812,6 +841,7 @@
       fourmi_i1: "Création d'une carte de Noël", fourmi_i2: "Planche à partager et boisson", fourmi_i2b: "incluses",
       fourmi_note: "Places limitées, réservation conseillée.",
       nav_reservation: "Réserver",
+      nav_images: "En images", images_label: "Les ateliers en images", images_titre: "Un moment autour de la table", images_lead: "Quelques souvenirs de nos ateliers, lieu par lieu.", alt_atelier_photo: "Participants d'un atelier d'aquarelle", alt_atelier_video: "Vidéo d'un atelier d'aquarelle",
       nav_kit: "Kit", kit_label: "Kit aquarelle", kit_titre: "Tout pour commencer à peindre", kit_lead: "Le matériel que j'utilise en atelier, réuni dans un kit prêt à offrir ou à s'offrir.", kit_contenu: "Contenu du kit", kit_alt: "Kit aquarelle : pinceaux, boîte Winsor & Newton Cotman, cahier, ruban, chevalet, crayon et gomme", kit_i1: "Un set de pinceaux", kit_i2: "Une boîte d'aquarelle Winsor & Newton Cotman", kit_i3: "Un cahier 100 % coton, grain fin (cold pressed)", kit_i4: "Un ruban de masquage", kit_i5: "Un petit chevalet", kit_i6: "Un crayon à papier et une gomme",
       fourmi_d1: "Mardi 1er décembre", fourmi_d2: "Mardi 15 décembre",
       resa_label: "Réservation", resa_titre: "Réserver une place",
@@ -887,6 +917,7 @@
       fourmi_i1: "Creating a Christmas card", fourmi_i2: "Shared board and drink", fourmi_i2b: "included",
       fourmi_note: "Limited places, booking recommended.",
       nav_reservation: "Book",
+      nav_images: "In pictures", images_label: "The workshops in pictures", images_titre: "Moments around the table", images_lead: "A few memories from our workshops, place by place.", alt_atelier_photo: "Participants in a watercolour workshop", alt_atelier_video: "Video of a watercolour workshop",
       nav_kit: "Kit", kit_label: "Watercolour kit", kit_titre: "Everything you need to start painting", kit_lead: "The materials I use in my workshops, gathered in a kit ready to give or keep.", kit_contenu: "What's inside", kit_alt: "Watercolour kit: brushes, Winsor & Newton Cotman paint box, sketchbook, tape, easel, pencil and eraser", kit_i1: "A set of brushes", kit_i2: "A Winsor & Newton Cotman watercolour box", kit_i3: "A 100% cotton cold-pressed sketchbook", kit_i4: "Masking tape", kit_i5: "A small easel", kit_i6: "A pencil and an eraser",
       fourmi_d1: "Tuesday 1 December", fourmi_d2: "Tuesday 15 December",
       resa_label: "Booking", resa_titre: "Book a place",
@@ -962,6 +993,7 @@
       fourmi_i1: "Creación de una tarjeta de Navidad", fourmi_i2: "Tabla para compartir y bebida", fourmi_i2b: "incluidas",
       fourmi_note: "Plazas limitadas, se recomienda reservar.",
       nav_reservation: "Reservar",
+      nav_images: "En imágenes", images_label: "Los talleres en imágenes", images_titre: "Un momento alrededor de la mesa", images_lead: "Algunos recuerdos de nuestros talleres, lugar por lugar.", alt_atelier_photo: "Participantes de un taller de acuarela", alt_atelier_video: "Vídeo de un taller de acuarela",
       nav_kit: "Kit", kit_label: "Kit de acuarela", kit_titre: "Todo para empezar a pintar", kit_lead: "El material que uso en mis talleres, reunido en un kit listo para regalar o regalarte.", kit_contenu: "Contenido del kit", kit_alt: "Kit de acuarela: pinceles, caja Winsor & Newton Cotman, cuaderno, cinta, caballete, lápiz y goma", kit_i1: "Un set de pinceles", kit_i2: "Una caja de acuarelas Winsor & Newton Cotman", kit_i3: "Un cuaderno 100 % algodón, grano fino (cold pressed)", kit_i4: "Una cinta de enmascarar", kit_i5: "Un pequeño caballete", kit_i6: "Un lápiz y una goma",
       fourmi_d1: "Martes 1 de diciembre", fourmi_d2: "Martes 15 de diciembre",
       resa_label: "Reserva", resa_titre: "Reservar una plaza",
@@ -1043,6 +1075,7 @@
     majLiens();
     majLivre();
     majFormulaire();
+    if (window.montrerLieuActif) window.montrerLieuActif();
   }
 
   function majLiens() {
@@ -1598,6 +1631,47 @@
     document.addEventListener("keydown", e => {
       if (e.key === "Escape") fermer();
     });
+  })();
+
+  /* ----------------------------------------------------------------
+     LES ATELIERS EN IMAGES, par lieu
+     Pour ajouter un lieu ou une photo : compléter cette liste (images dans assets/ateliers/).
+     ---------------------------------------------------------------- */
+  const ENDROITS = [
+    { nom: "La Fourmilière · Antibes", medias: [
+      { video: "assets/ateliers/fourmiliere-video.mp4", poster: "assets/ateliers/fourmiliere-video.jpg" },
+      { img: "assets/ateliers/fourmiliere-1.jpg" },
+      { img: "assets/ateliers/fourmiliere-2.jpg" }
+    ] }
+    // { nom: "La Douce Vie · Biot", medias: [ { img: "assets/ateliers/biot-1.jpg" } ] },
+    // { nom: "Juan-les-Pins", medias: [ { img: "assets/ateliers/juan-1.jpg" } ] }
+  ];
+
+  (function () {
+    const lieux = document.getElementById("lieux");
+    const medias = document.getElementById("medias");
+    const lecteur = new IntersectionObserver(es => es.forEach(e => {
+      if (e.isIntersecting) e.target.play().catch(() => {}); else e.target.pause();
+    }), { threshold: 0.25 });
+
+    function montrerLieu(k) {
+      [...lieux.children].forEach((b, i) => { b.classList.toggle("actif", i === k); b.setAttribute("aria-selected", String(i === k)); });
+      const t = T[langActuelle];
+      medias.innerHTML = ENDROITS[k].medias.map(m => m.video
+        ? `<figure><video src="${m.video}" poster="${m.poster}" muted loop playsinline preload="metadata" aria-label="${t.alt_atelier_video}"></video></figure>`
+        : `<figure><a class="zoom" href="${m.img}"><img src="${m.img}" alt="${t.alt_atelier_photo}" loading="lazy"></a></figure>`
+      ).join("");
+      medias.querySelectorAll("video").forEach(v => lecteur.observe(v));
+    }
+
+    ENDROITS.forEach((e, k) => {
+      const b = document.createElement("button");
+      b.type = "button"; b.setAttribute("role", "tab"); b.textContent = e.nom;
+      b.addEventListener("click", () => montrerLieu(k));
+      lieux.appendChild(b);
+    });
+    window.montrerLieuActif = () => montrerLieu(Math.max(0, [...lieux.children].findIndex(b => b.classList.contains("actif"))));
+    montrerLieu(0);
   })();
 
   /* Menu mobile */
